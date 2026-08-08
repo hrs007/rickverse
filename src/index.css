@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-void: #0b0d14;
+  --color-void-soft: #10131f;
+  --color-surface: #131726;
+  --color-surface-raised: #1b2036;
+  --color-surface-hover: #232a44;
+  --color-hairline: #262c42;
+
+  --color-portal: #97ce4c;
+  --color-portal-dim: #6b9a34;
+  --color-rift: #b14eff;
+  --color-signal: #ffc145;
+  --color-danger: #ff5d5d;
+
+  --color-text-primary: #e8ecf4;
+  --color-text-muted: #8891a7;
+  --color-text-faint: #565f78;
+
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-void);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(151, 206, 76, 0.07), transparent 40%),
+    radial-gradient(circle at 85% 20%, rgba(177, 78, 255, 0.06), transparent 45%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+/* scanline texture overlay, very subtle, used behind hero */
+.scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.025) 0px,
+    rgba(255, 255, 255, 0.025) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* custom scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--color-void); }
+::-webkit-scrollbar-thumb { background: var(--color-surface-raised); border-radius: 999px; border: 2px solid var(--color-void); }
+::-webkit-scrollbar-thumb:hover { background: var(--color-hairline); }
+
+* { scrollbar-color: var(--color-surface-raised) var(--color-void); }
+
+@keyframes portal-spin {
+  to { transform: rotate(360deg); }
+}
+.animate-portal-spin {
+  animation: portal-spin 1.4s linear infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(151, 206, 76, 0.55); }
+  50% { box-shadow: 0 0 0 5px rgba(151, 206, 76, 0); }
+}
+.animate-pulse-dot {
+  animation: pulse-dot 1.8s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* focus ring, visible + on-brand */
+:focus-visible {
+  outline: 2px solid var(--color-portal);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
